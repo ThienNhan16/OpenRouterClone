@@ -1,0 +1,63 @@
+# API Reference Endpoint Tree
+
+## Endpoint groups reconstructed from public docs
+- Responses
+  - Create a response
+- OAuth
+  - Exchange authorization code for API key
+  - Create authorization code
+- Analytics
+  - Get user activity grouped by endpoint
+- Chat
+  - Create a chat completion
+- Credits
+  - Get remaining credits
+- Embeddings
+  - Submit an embedding request
+  - List all embeddings models
+- Endpoints
+  - Preview ZDR impact on endpoints
+  - List all endpoints for a model
+- Generations
+  - Get request & usage metadata for a generation
+- Guardrails
+  - List guardrails
+  - Create guardrail
+  - Get guardrail
+  - Delete guardrail
+  - Update guardrail
+  - List guardrail key assignments
+  - Bulk assign keys to guardrail
+  - Bulk unassign keys from guardrail
+  - List member assignments
+  - Bulk assign members
+  - Bulk unassign members
+  - List all key assignments
+  - List all member assignments
+- API Keys
+  - Get current API key
+  - List API keys
+  - Create API key
+  - Get single API key
+  - Delete API key
+  - Update API key
+- Anthropic Messages
+  - Create a message
+- Models
+  - List all models and properties
+  - Get total model count
+  - List models filtered by user settings
+- Organization
+  - List organization members
+- Providers
+  - List all providers
+- Rerank
+  - Submit rerank request
+- Video Generation
+  - Submit video generation request
+  - Poll video generation status
+  - Download generated video content
+  - List video generation models
+
+## Clone requirement
+Endpoint docs should be generated from OpenAPI where possible, nhưng shell phải bọc bằng docs layout parity thay vì render Swagger mặc định thô.

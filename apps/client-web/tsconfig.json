@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@openroute/api-client": ["../../packages/api-client/src/index.ts"],
+      "@openroute/api-client/*": ["../../packages/api-client/src/*"],
+      "@openroute/config": ["../../packages/config/src/index.ts"],
+      "@openroute/config/*": ["../../packages/config/src/*"],
+      "@openroute/types": ["../../packages/types/src/index.ts"],
+      "@openroute/types/*": ["../../packages/types/src/*"],
+      "@openroute/ui": ["../../packages/ui/src/index.ts"],
+      "@openroute/ui/*": ["../../packages/ui/src/*"],
+      "@openroute/utils": ["../../packages/utils/src/index.ts"],
+      "@openroute/utils/*": ["../../packages/utils/src/*"]
+    },
+    "types": ["node", "react", "react-dom"],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

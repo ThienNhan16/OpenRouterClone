@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@openroute/api-client": ["packages/api-client/src/index.ts"],
+      "@openroute/api-client/*": ["packages/api-client/src/*"],
+      "@openroute/config": ["packages/config/src/index.ts"],
+      "@openroute/config/*": ["packages/config/src/*"],
+      "@openroute/types": ["packages/types/src/index.ts"],
+      "@openroute/types/*": ["packages/types/src/*"],
+      "@openroute/ui": ["packages/ui/src/index.ts"],
+      "@openroute/ui/*": ["packages/ui/src/*"],
+      "@openroute/utils": ["packages/utils/src/index.ts"],
+      "@openroute/utils/*": ["packages/utils/src/*"]
+    }
+  }
+}
