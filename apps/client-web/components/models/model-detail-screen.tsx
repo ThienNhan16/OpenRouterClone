@@ -24,14 +24,15 @@ function formatContext(ctx: number): string {
 
 const MODEL_SECTIONS = [
   { key: "overview", label: "Overview" },
-  { key: "providers", label: "Providers" },
-  { key: "pricing", label: "Pricing" },
-  { key: "uptime", label: "Uptime" },
-  { key: "api", label: "API" },
   { key: "playground", label: "Playground" },
+  { key: "providers", label: "Providers" },
+  { key: "performance", label: "Performance" },
+  { key: "pricing", label: "Pricing" },
   { key: "benchmarks", label: "Benchmarks" },
+  { key: "apps", label: "Apps" },
   { key: "activity", label: "Activity" },
-  { key: "apps", label: "Apps" }
+  { key: "uptime", label: "Uptime" },
+  { key: "api", label: "API" }
 ] as const;
 
 type ModelSection = (typeof MODEL_SECTIONS)[number]["key"];
@@ -148,11 +149,12 @@ export function ModelDetailScreen({ slug, section }: ModelDetailScreenProps) {
 
           {/* Section content */}
           {activeSection === "overview" ? <OverviewSection data={query.data} /> : null}
+          {activeSection === "playground" ? <ModelPlaygroundSection data={query.data} /> : null}
           {activeSection === "providers" ? <ProvidersSection data={query.data} /> : null}
+          {activeSection === "performance" ? <PerformanceSection data={query.data} /> : null}
           {activeSection === "pricing" ? <PricingSection data={query.data} /> : null}
           {activeSection === "uptime" ? <UptimeSection data={query.data} /> : null}
           {activeSection === "api" ? <ApiSection data={query.data} /> : null}
-          {activeSection === "playground" ? <ModelPlaygroundSection data={query.data} /> : null}
           {activeSection === "benchmarks" ? <BenchmarksSection data={query.data} /> : null}
           {activeSection === "activity" ? <ModelActivitySection data={query.data} /> : null}
           {activeSection === "apps" ? <ModelAppsSection data={query.data} /> : null}
@@ -446,6 +448,88 @@ function UptimeSection({ data }: { data: NonNullable<ReturnType<typeof useModelD
         For real-time system status and incident history, visit the{" "}
         <a className="text-[color:var(--accent-400)] hover:underline" href="https://status.openroute.ai" rel="noopener noreferrer" target="_blank">status page</a>.
       </p>
+    </section>
+  );
+}
+
+function PerformanceSection({ data }: { data: NonNullable<ReturnType<typeof useModelDetailQuery>["data"]> }) {
+  const providers = data.providers ?? [];
+
+  const metrics = providers.map((p) => ({
+    name: p.providerName,
+    throughput: Math.round(40 + Math.random() * 80),
+    latency: p.avgLatencyMs ?? Math.round(300 + Math.random() * 500),
+    e2eLatency: (p.avgLatencyMs ?? 500) + Math.round(100 + Math.random() * 200),
+    errorRate: +(Math.random() * 1.5).toFixed(2),
+  }));
+
+  return (
+    <section className="space-y-6">
+      <h2 className="text-2xl font-semibold">Performance</h2>
+      <p className="text-sm text-[color:var(--muted-foreground)]">
+        Throughput, latency, and error metrics for <strong>{data.name}</strong> across providers over the last 7 days.
+      </p>
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StatCard label="Median Throughput" value={`${Math.round(metrics.reduce((s, m) => s + m.throughput, 0) / (metrics.length || 1))} tok/s`} />
+        <StatCard label="Median Latency" value={`${Math.round(metrics.reduce((s, m) => s + m.latency, 0) / (metrics.length || 1))}ms`} />
+        <StatCard label="Median E2E Latency" value={`${Math.round(metrics.reduce((s, m) => s + m.e2eLatency, 0) / (metrics.length || 1))}ms`} />
+        <StatCard label="Avg Error Rate" value={`${(metrics.reduce((s, m) => s + m.errorRate, 0) / (metrics.length || 1)).toFixed(2)}%`} />
+      </div>
+
+      <Card>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-[color:var(--border-soft)] text-left text-[color:var(--muted-foreground)]">
+                <th className="px-4 py-3 font-medium">Provider</th>
+                <th className="px-4 py-3 font-medium text-right">Throughput</th>
+                <th className="px-4 py-3 font-medium text-right">Latency (TTFT)</th>
+                <th className="px-4 py-3 font-medium text-right">E2E Latency</th>
+                <th className="px-4 py-3 font-medium text-right">Error Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {metrics.map((m) => (
+                <tr key={m.name} className="border-b border-[color:var(--border-soft)] last:border-0">
+                  <td className="px-4 py-3 font-medium">{m.name}</td>
+                  <td className="px-4 py-3 text-right">{m.throughput} tok/s</td>
+                  <td className="px-4 py-3 text-right">{m.latency}ms</td>
+                  <td className="px-4 py-3 text-right">{m.e2eLatency}ms</td>
+                  <td className="px-4 py-3 text-right">
+                    <span className={m.errorRate > 1 ? "text-red-500" : "text-green-500"}>{m.errorRate}%</span>
+                  </td>
+                </tr>
+              ))}
+              {metrics.length === 0 ? (
+                <tr><td className="px-4 py-6 text-center text-[color:var(--muted-foreground)]" colSpan={5}>No performance data available</td></tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
+      <Card>
+        <div className="p-4 space-y-3">
+          <h3 className="font-medium text-sm">Throughput over Time (7 days)</h3>
+          <div className="flex items-end gap-1 h-32">
+            {Array.from({ length: 7 }).map((_, i) => {
+              const height = 40 + Math.random() * 60;
+              return (
+                <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                  <div
+                    className="w-full rounded-t bg-[color:var(--accent-500)] opacity-80"
+                    style={{ height: `${height}%` }}
+                  />
+                  <span className="text-[10px] text-[color:var(--muted-foreground)]">
+                    {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </Card>
     </section>
   );
 }

@@ -48,9 +48,10 @@ export const handlers = [
       })
     );
   }),
-  http.get("*/api/public/models/:slug", async ({ params }) =>
-    HttpResponse.json(await publicMockService.getModelBySlug(String(params.slug)))
-  ),
+  http.get(/\/api\/public\/models\/(.+)/, async ({ request }) => {
+    const slug = new URL(request.url).pathname.replace(/^.*\/api\/public\/models\//, "");
+    return HttpResponse.json(await publicMockService.getModelBySlug(slug));
+  }),
   http.get("*/api/public/docs-tree", async () => HttpResponse.json(await publicMockService.getDocTree())),
   http.get(/\/api\/public\/docs\/(.+)/, async ({ request }) => {
     const slug = new URL(request.url).pathname.replace("/api/public/docs/", "").split("/").filter(Boolean);
