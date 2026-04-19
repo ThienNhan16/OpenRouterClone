@@ -48,7 +48,10 @@ function ModelSlot({ slug, onRemove }: { slug: string; onRemove: () => void }) {
 }
 
 function ComparisonMatrix({ slugs }: { slugs: string[] }) {
-  const queries = slugs.map((slug) => useModelDetailQuery(slug));
+  const q0 = useModelDetailQuery(slugs[0] ?? "");
+  const q1 = useModelDetailQuery(slugs[1] ?? "");
+  const q2 = useModelDetailQuery(slugs[2] ?? "");
+  const queries = [q0, q1, q2].slice(0, slugs.length);
   const allLoaded = queries.every((q) => q.data);
   const models = queries.map((q) => q.data).filter(Boolean);
 
